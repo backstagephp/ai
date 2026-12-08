@@ -10,7 +10,7 @@ use Prism\Prism\Testing\TextResponseFake;
 it('sends a bare prompt without a system prompt or limits', function () {
     $fake = Prism::fake([TextResponseFake::make()->withText('["a","b"]')]);
 
-    AI::generateText('Return a JSON list', 'gpt-5.1');
+    AI::generateText('Return a JSON list', 'gpt-6.2-sol');
 
     $fake->assertRequest(function (array $requests): void {
         expect($requests[0]->systemPrompts())->toBeEmpty()
@@ -23,7 +23,7 @@ it('sends a bare prompt without a system prompt or limits', function () {
 it('sends a system prompt when one is given', function () {
     $fake = Prism::fake([TextResponseFake::make()->withText('Answer')]);
 
-    AI::generateText('Prompt', 'gpt-5.1', 'You only return the text.');
+    AI::generateText('Prompt', 'gpt-6.2-sol', 'You only return the text.');
 
     $fake->assertRequest(function (array $requests): void {
         expect($requests[0]->systemPrompts())->toHaveCount(1)
@@ -34,11 +34,29 @@ it('sends a system prompt when one is given', function () {
 it('knows which models take a temperature', function (string $model, bool $supported) {
     expect(AI::supportsTemperature($model))->toBe($supported);
 })->with([
-    ['gpt-4o-mini', true],
+    ['mistral-large-latest', true],
     ['claude-sonnet-4-5', true],
     ['gpt-5.1', false],
     ['GPT-5-mini', false],
+    ['gpt-6.2-sol', false],
+    ['gpt-6-luna', false],
     ['o3-mini', false],
+]);
+
+it('asks a gpt-5 or later model for a low reasoning effort', function (string $model, bool $reasons) {
+    config()->set('backstage.ai.providers', [$model => 'openai']);
+
+    $fake = Prism::fake([TextResponseFake::make()->withText('Answer')]);
+
+    AI::generateText('Prompt', $model);
+
+    $fake->assertRequest(function (array $requests) use ($reasons): void {
+        expect($requests[0]->providerOptions('reasoning'))->toBe($reasons ? ['effort' => 'low'] : null);
+    });
+})->with([
+    ['gpt-5.4', true],
+    ['gpt-6.2-sol', true],
+    ['mistral-large-latest', false],
 ]);
 
 it('keeps the tags an editor toolbar offers and drops the rest', function () {

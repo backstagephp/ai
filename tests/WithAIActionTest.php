@@ -27,7 +27,7 @@ function systemPromptOf(array $requests): string
 }
 
 it('opens the generate modal when providers are configured as strings', function () {
-    config()->set('backstage.ai.providers', ['gpt-5.1' => 'openai']);
+    config()->set('backstage.ai.providers', ['gpt-6.2-sol' => 'openai']);
 
     Livewire::test(AIForm::class)
         ->mountAction(aiAction('description'))
@@ -35,7 +35,7 @@ it('opens the generate modal when providers are configured as strings', function
 });
 
 it('opens the generate modal when providers are configured as enums', function () {
-    config()->set('backstage.ai.providers', ['gpt-5.1' => Provider::OpenAI]);
+    config()->set('backstage.ai.providers', ['gpt-6.2-sol' => Provider::OpenAI]);
 
     Livewire::test(AIForm::class)
         ->mountAction(aiAction('description'))
@@ -58,7 +58,7 @@ it('writes the generated text into the field', function () {
 
     Livewire::test(AIForm::class)
         ->callAction(aiAction('description'), [
-            'model' => 'gpt-5.1',
+            'model' => 'gpt-6.2-sol',
             'prompt' => 'Write a description',
         ])
         ->assertHasNoActionErrors()
@@ -207,7 +207,7 @@ it('leaves the field alone when the answer was cut off', function () {
 });
 
 it('sends the temperature and token limit from the modal to the model', function () {
-    config()->set('backstage.ai.providers', ['gpt-4o-mini' => 'openai']);
+    config()->set('backstage.ai.providers', ['mistral-large-latest' => 'mistral']);
 
     $fake = fakeAnswer('Generated');
 
@@ -226,7 +226,7 @@ it('sends the temperature and token limit from the modal to the model', function
 });
 
 it('uses the configured defaults when the modal configuration is left untouched', function () {
-    config()->set('backstage.ai.providers', ['gpt-4o-mini' => 'openai']);
+    config()->set('backstage.ai.providers', ['mistral-large-latest' => 'mistral']);
     config()->set('backstage.ai.configuration', ['max_tokens' => 1200, 'temperature' => 0.4]);
 
     $fake = fakeAnswer('Generated');
@@ -245,7 +245,7 @@ it('leaves the temperature out for a model that rejects it', function () {
 
     Livewire::test(AIForm::class)
         ->callAction(aiAction('description'), [
-            'model' => 'gpt-5.1',
+            'model' => 'gpt-6.2-sol',
             'prompt' => 'Write something',
             'temperature' => 0.2,
             'max_tokens' => 750,

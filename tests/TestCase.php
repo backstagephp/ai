@@ -51,7 +51,7 @@ class TestCase extends Orchestra
 
         // Set up AI config for testing
         config()->set('backstage.ai.providers', [
-            'gpt-5.1' => 'openai',
+            'gpt-6.2-sol' => 'openai',
         ]);
 
         config()->set('backstage.ai.action', [

@@ -14,7 +14,7 @@ return [
     |
     */
     'providers' => [
-        'gpt-5.1' => 'openai',
+        'gpt-6.2-sol' => 'openai',
     ],
 
     'action' => [

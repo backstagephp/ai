@@ -21,7 +21,7 @@ php artisan vendor:publish --tag="ai-config"
 ```php
 return [
     'providers' => [
-        'gpt-5.1' => 'openai',
+        'gpt-6.2-sol' => 'openai',
     ],
 
     'action' => [
@@ -100,16 +100,16 @@ A field that holds text always gets an answer. The model is then not offered `NO
 
 ### Temperature and token limit
 
-The modal's Configuration section sends both to the model, with the defaults from the config file. Keep `max_tokens` roomy: an answer that does not fit is refused rather than written half. Temperature is left out for models that reject it (gpt-5 and the o-series).
+The modal's Configuration section sends both to the model, with the defaults from the config file. Keep `max_tokens` roomy: an answer that does not fit is refused rather than written half. Temperature is left out for models that reject it (gpt-5, gpt-6 and later, and the o-series).
 
 ### Without a field
 
 ```php
 use Backstage\AI\AI;
 
-$response = AI::generateText('Return a JSON list of five keywords for: ...', 'gpt-5.1');
+$response = AI::generateText('Return a JSON list of five keywords for: ...', 'gpt-6.2-sol');
 
-$response = AI::generateText($prompt, 'gpt-5.1', systemPrompt: 'Reply with the text only.', temperature: 0.2, maxTokens: 500);
+$response = AI::generateText($prompt, 'gpt-6.2-sol', systemPrompt: 'Reply with the text only.', temperature: 0.2, maxTokens: 500);
 ```
 
 With only a prompt and a model, nothing is added to the request.

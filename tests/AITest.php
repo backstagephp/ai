@@ -17,7 +17,7 @@ function setupAIConfig(): void
 {
     // Use string providers instead of Enum objects to survive config:cache
     config()->set('backstage.ai.providers', [
-        'gpt-5.1' => 'openai',
+        'gpt-6.2-sol' => 'openai',
     ]);
 
     config()->set('backstage.ai.action', [
@@ -53,7 +53,7 @@ it('can retrieve provider from config as string', function () {
     $model = key($providers);
     $provider = $providers[$model] ?? null;
 
-    expect($model)->toBe('gpt-5.1');
+    expect($model)->toBe('gpt-6.2-sol');
     expect($provider)->toBe('openai');
     expect($provider)->toBeString();
 });
@@ -70,7 +70,7 @@ it('can create prism text request with string provider', function () {
         ->withPrompt('Test prompt');
 
     expect($pendingRequest)->toBeInstanceOf(PendingRequest::class);
-    expect($pendingRequest->model())->toBe('gpt-5.1');
+    expect($pendingRequest->model())->toBe('gpt-6.2-sol');
     expect($pendingRequest->providerKey())->toBe('openai');
 });
 
@@ -87,7 +87,7 @@ it('can generate text with prism fake', function () {
             usage: new Usage(10, 20),
             meta: new Meta(
                 id: 'test-123',
-                model: 'gpt-5.1',
+                model: 'gpt-6.2-sol',
             ),
             messages: collect([]),
         ),
@@ -119,8 +119,8 @@ it('config survives serialization like config:cache', function () {
     $unserialized = unserialize($serialized);
 
     // Provider should still be a string after serialization
-    expect($unserialized['gpt-5.1'])->toBe('openai');
-    expect($unserialized['gpt-5.1'])->toBeString();
+    expect($unserialized['gpt-6.2-sol'])->toBe('openai');
+    expect($unserialized['gpt-6.2-sol'])->toBeString();
 });
 
 it('uses correct prism imports in AI class', function () {

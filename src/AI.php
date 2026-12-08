@@ -275,7 +275,7 @@ class AI
             $prism->withMaxTokens($maxTokens);
         }
 
-        if (str($model)->contains('gpt-5')) {
+        if (static::isGptReasoningModel($model)) {
             $prism->withProviderOptions([
                 'reasoning' => ['effort' => 'low'],
             ]);
@@ -290,6 +290,15 @@ class AI
      */
     public static function supportsTemperature(string $model): bool
     {
-        return ! str($model)->lower()->startsWith(['gpt-5', 'o1', 'o3', 'o4']);
+        return ! static::isGptReasoningModel($model)
+            && ! str($model)->lower()->startsWith(['o1', 'o3', 'o4']);
+    }
+
+    /**
+     * GPT-5 and every generation after it (gpt-5.4, gpt-6.2-sol, ...) reason.
+     */
+    protected static function isGptReasoningModel(string $model): bool
+    {
+        return (bool) preg_match('/gpt-([5-9]|[1-9]\d)/i', $model);
     }
 }
